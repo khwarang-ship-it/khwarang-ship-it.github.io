@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명석 온라인 — 개인정보처리방침</title>
+<style>
+  :root {
+    --fg: #1f2937;
+    --bg: #ffffff;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #16324f;
+    --accent-2: #2f6b4f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; counter-reset: article; }
+  h1 { font-size: 1.7rem; color: var(--accent); margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+  .meta div { margin: 2px 0; }
+  .accent-divider { height: 3px; background: var(--accent-2); border: none; margin: 0 0 24px; }
+  h2 {
+    counter-increment: article;
+    font-size: 1.15rem;
+    color: var(--accent);
+    margin-top: 2.6em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: counter(article);
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  p, li { font-size: 0.98rem; }
+  ul { padding-left: 1.4em; }
+  li { margin: 0.4em 0; }
+  .contact { margin-top: 3em; padding-top: 1.6em; border-top: 1px solid var(--border); font-size: 0.95rem; }
+  a { color: #2563eb; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e5e7eb; --bg: #111827; --muted: #9ca3af; --border: #374151;
+      --accent: #93c5fd; --accent-2: #6ee7b7;
+    }
+    h2::before { color: #111827; }
+    a { color: #60a5fa; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>명석 온라인 개인정보처리방침</h1>
+<div class="meta">
+  <div>시행일: 2026년 12월 1일</div>
+  <div>운영자: 김보성 (명석고등학교 교사)</div>
+  <div>제품: 명석 온라인 — 명석고등학교 학생용 모바일 앱 (Android/iOS)</div>
+</div>
+<hr class="accent-divider">
+
+<p>이 앱의 이용자는 명석고등학교 학생입니다.</p>
+
+<h2>서비스 목적</h2>
+<p>명석 온라인 앱은 명석고 학생이 학교 Google Sites 기반 온라인 학습 페이지에 모바일 기기에서 접속할 수 있도록 WebView, 화면 방향 설정, 앱 잠금, 계정 전환 및 로그아웃 기능을 제공합니다. 또한 수업 중 교실 칠판에 기기 화면을 보내는 수업 참여(화면 공유) 기능을 제공합니다(Android만).</p>
+
+<h2>앱이 직접 저장하는 정보</h2>
+<p>앱은 사용 편의를 위해 다음 정보를 기기 내부에 저장할 수 있습니다.</p>
+<ul>
+  <li>화면 방향 설정</li>
+  <li>앱 잠금 사용 여부</li>
+  <li>WebView 캐시, 쿠키, 저장소에 보관되는 Google 로그인 세션</li>
+  <li>화면 공유용 신원 확인 토큰(학번, 이름 포함, 12시간 유효)</li>
+</ul>
+<p>앱 설정의 계정 전환 / 로그아웃 또는 캐시 삭제 기능으로 WebView 쿠키와 저장소를 삭제할 수 있습니다. 화면 공유용 토큰은 유효 시간이 지나면 쓰지 않으며 앱을 삭제하면 함께 삭제됩니다.</p>
+
+<h2>WebView와 Google Workspace에서 처리되는 정보</h2>
+<p>학생이 WebView 안에서 Google 계정으로 로그인하거나 온라인 학습 페이지를 사용할 때, 계정 정보, 인증 쿠키, 접속 기록, 제출한 응답 및 문서가 Google 및 학교 Google Workspace 정책에 따라 처리될 수 있습니다.</p>
+<p>접근 권한과 계정 보안 정책은 학교와 Google Workspace 관리자 설정을 따릅니다. 앱은 이 권한을 우회하거나 별도로 확장하지 않습니다.</p>
+
+<h2>생체인증 및 기기 잠금</h2>
+<p>앱 잠금 기능은 Android의 생체인증 또는 기기 화면 잠금 API를 호출하여 앱 접근을 줄이는 선택 기능입니다. 앱은 지문, 얼굴 등 생체정보 원본을 수집하거나 서버로 전송하지 않습니다.</p>
+
+<h2>수업 참여(화면 공유) 기능</h2>
+<p>이 기능은 Android 앱에서만 제공되며 iOS 앱에는 포함되어 있지 않습니다. 수업 중 앱 아래쪽 막대의 "수업 참여" 버튼을 누르거나 교실 칠판에 표시된 QR을 앱으로 열어 사용합니다.</p>
+<p><strong>보내는 정보와 받는 곳</strong></p>
+<ul>
+  <li>학생이 화면 공유를 시작하면 이 기기의 화면이 교실 칠판으로 전송됩니다. 소리는 전송하지 않으며 카메라, 마이크, 위치, 연락처, 저장소 권한은 사용하지 않습니다.</li>
+  <li>화면은 WebRTC 방식으로 전송되며, 학교 네트워크 경로의 중계(TURN) 서버를 거칠 수 있습니다. 전송 구간은 DTLS-SRTP로 암호화됩니다.</li>
+  <li>접속할 때 앱은 학교 Google Apps Script 웹앱에, 앱 WebView에 이미 로그인된 Google 계정으로 신원 확인 토큰을 요청합니다. 토큰에는 역할(학생), 아이디(학번), 학교 명부상의 이름이 들어 있습니다. 학생이 이름을 직접 입력하지 않습니다.</li>
+  <li>이 토큰은 연결 서버(학교 개발자가 운영하는 Cloudflare Worker)로 전달되며, 명부상 이름(학번 포함)이 교실 칠판에 표시됩니다. 같은 수업에 있는 사람들이 칠판에서 이 이름을 볼 수 있습니다.</li>
+  <li>토큰은 12시간 동안 유효하며 기기에 저장됩니다.</li>
+  <li>공유하는 동안 학생이 앱의 "선생님께 도움 요청" 또는 알림의 "도움 요청"을 누르면, 도움 요청 상태가 칠판과 선생님 리모컨에 학번·이름 옆에 표시됩니다. 학생이나 선생님이 해제할 때까지 표시됩니다.</li>
+  <li>학생 쪽에서 공유가 끝나면 앱은 학생이 멈췄는지 Android가 캡처를 끝냈는지를 연결 서버에 알립니다. 서버는 그 수업의 방이 있는 동안만 학생별로 멈춘 횟수와 다시 들어왔는지를 보관하고, 칠판과 선생님 리모컨에 "공유 멈춤", "멈춤 N회"로 표시합니다. 방이 닫히면 지웁니다.</li>
+  <li>공유하는 동안 기기 화면이 꺼지거나 켜지면 앱이 이를 알리고, 칠판과 선생님 리모컨에 "화면 꺼짐"으로 표시됩니다.</li>
+</ul>
+<p><strong>보내는 시점과 저장 여부</strong></p>
+<ul>
+  <li>학생이 Android 화면 캡처 동의 창에서 허용한 경우에만 화면을 보냅니다. 동의는 공유를 시작할 때마다 다시 받습니다. 동의 없이 백그라운드에서 화면을 캡처하지 않습니다.</li>
+  <li>공유하는 동안 "칠판에 화면을 보내는 중" 알림이 계속 표시됩니다.</li>
+  <li>앱과 서버는 화면을 녹화하거나 저장하지 않습니다. 화면은 전송되는 동안에만 처리됩니다.</li>
+  <li>칠판은 받은 화면이 거의 검은색인지(캡처가 막힌 앱은 검게 보임) 확인해 "검은 화면" 표시를 합니다. 실시간 화면만 보며 기록하거나 저장하지 않습니다.</li>
+  <li>화면에는 기기에 표시된 모든 내용(메시지 알림 등)이 나올 수 있으므로 공유 중에는 개인적인 내용을 열지 않도록 안내합니다.</li>
+</ul>
+<p><strong>중지하는 방법</strong></p>
+<ul>
+  <li>알림의 "멈추기" 버튼 또는 앱 "수업 참여" 화면의 "공유 멈추기" 버튼으로 언제든 중지할 수 있습니다.</li>
+  <li>수업이 끝나거나 선생님이 공유를 끝내면 공유도 끝납니다.</li>
+</ul>
+
+<h2>화면 잠금과 선생님 기능</h2>
+<p>수업 중 선생님은 학생 화면을 잠글 수 있습니다.</p>
+<ul>
+  <li>잠기면 이 기기 위에 "선생님을 보세요" 문구가 있는 전체 화면이 덮입니다. 이를 위해 Android의 "다른 앱 위에 표시" 권한을 사용하며, 학생이 설정에서 허용한 경우에만 동작합니다. 허용하지 않으면 잠금 화면이 표시되지 않습니다.</li>
+  <li>선생님은 칠판에서 학생 화면 위에 필기하고, 그 필기를 해당 학생 기기에도 보이게 할 수 있습니다. 앱은 이 필기를 다른 앱 위의 투명한 창에 그리며, 이 창은 터치를 받지 않습니다. 같은 "다른 앱 위에 표시" 권한을 쓰며 학생이 허용한 경우에만 표시됩니다. 선생님이 필기를 지우거나 다른 학생으로 넘어가거나 수업이 끝나면 사라지고, 저장하지 않습니다.</li>
+  <li>이 권한으로 다른 앱의 내용을 읽거나 수집하지 않습니다. 잠금 화면과 선생님 필기를 표시하는 용도로만 씁니다.</li>
+  <li>선생님은 학생에게 링크를 보낼 수 있으며, 링크는 알림으로 표시되고 학생이 눌러야 열립니다.</li>
+  <li>선생님은 학생을 수업에서 내보낼 수 있습니다. 내보내진 학생은 그 수업이 끝날 때까지 다시 들어오지 못합니다.</li>
+  <li>선생님은 화면 공유 중인 학생 기기를 원격으로 조작하지 못합니다. 보이는 것은 학생이 보내는 화면뿐입니다.</li>
+</ul>
+
+<h2>제3자 제공</h2>
+<p>앱 자체 서버로 개인정보를 판매하거나 광고 목적으로 쓰지 않습니다. 다만 WebView에서 표시되는 Google Workspace 서비스 이용 과정에서 Google 및 학교 Workspace 시스템으로 데이터가 전송될 수 있고, 화면 공유를 사용할 때는 위 수업 참여 항목의 정보가 학교가 운영하는 연결 서버와 칠판으로 전달됩니다. 연결 서버는 접속 기록을 따로 저장하지 않으며, 방 상태(방을 연 교사 이름, 잠금 여부, 내보낸 학생의 학번, 학생별 공유 멈춤 횟수와 복귀 여부)는 방이 열려 있는 동안만 보관하고 방이 닫히면 지웁니다.</p>
+
+<h2>보관 및 삭제</h2>
+<p>기기 내부에 저장된 앱 설정과 토큰은 앱 삭제 시 함께 삭제됩니다. Google 로그인 세션, 쿠키, WebView 저장소는 앱 설정의 계정 전환 / 로그아웃 기능으로 삭제할 수 있습니다. Google Workspace 계정 및 문서 데이터의 보관, 삭제, 접근 권한은 학교와 Google Workspace 정책을 따릅니다.</p>
+
+<h2>보호자 및 학생의 문의</h2>
+<p>이 앱은 학교 활동을 위한 앱이며, 학생 본인 또는 보호자는 개인정보 처리에 관해 문의하거나 열람, 정정, 삭제를 요청할 수 있습니다.</p>
+<ul>
+  <li>개인정보 보호책임자: 김보성 (명석고등학교 교사) — <a href="mailto:khwarang2000@dje.go.kr">khwarang2000@dje.go.kr</a></li>
+</ul>
+
+</div>
+</body>
+</html>
