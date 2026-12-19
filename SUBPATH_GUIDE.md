@@ -11,7 +11,7 @@
   정적 내보내기가 가능한 것) → **방법 A**(이 레포 안에 폴더로 추가). Vercel도 정적
   파일을 그대로 서빙하므로 여전히 제일 간단한 방법이다.
 - **서버가 필요한 앱** (로그인/세션, API 라우트, SSR, DB 연결, 쿠키 기반 게이트 등) →
-  **방법 C**(Vercel rewrite). `mshs-curriculm`(currifair)이 이 경우였다.
+  **방법 C**(Vercel rewrite). `mshs-currifair`(currifair)이 이 경우였다.
 - **방법 B(형제 GitHub Pages 레포 자동 전파)는 더 이상 안 쓴다** — GitHub Pages 시절
   구조였고, DNS가 Vercel을 보는 지금은 동작하지 않는다. 아래 설명은 과거 기록 및
   "왜 이 구조를 버렸는지" 참고용으로 남겨둔다.
@@ -80,7 +80,7 @@ gh api repos/khwarang-ship-it/khwarang-ship-it.github.io/pages/builds/latest --j
    - Server Action을 쓰면 `experimental.serverActions.allowedOrigins`에 `ms.hs.kr`을
      추가해야 한다(배포 도메인과 실접속 도메인이 달라서 origin 검증에 걸림)
 
-   실제 사례: `mshs-curriculm` 레포의 커밋 `Add basePath for serving under
+   실제 사례: `mshs-currifair` 레포의 커밋 `Add basePath for serving under
    ms.hs.kr/currifair/ via Vercel rewrite`에 이 항목들을 전부 고친 예시가 있다.
 3. 앱 레포도 GitHub 연동으로 Vercel 프로젝트를 만들면(vercel.com → Add New → Project
    → 레포 선택) 이후 `main` push마다 자동 배포된다 — 대시보드를 매번 다시 열 필요 없다.
@@ -108,7 +108,7 @@ gh api repos/khwarang-ship-it/khwarang-ship-it.github.io/pages/builds/latest --j
    `router.push()`(둘 다 `next/navigation`)로 들어간다면 그쪽이 `next/link`처럼
    `basePath`를 스스로 붙인다 — 여기서도 수동으로 붙이면 두 번 겹쳐서
    (`/프로젝트이름/프로젝트이름/...`) 404가 난다. currifair의 게이트→기수선택
-   리다이렉트 체인에서 실제로 겪은 버그(`mshs-curriculm`의 `docs/DECISIONS.md` #30).
+   리다이렉트 체인에서 실제로 겪은 버그(`mshs-currifair`의 `docs/DECISIONS.md` #30).
 6. 도메인이 아직 안 붙어 있는 첫 서브패스 프로젝트라면, 루트 포털 Vercel 프로젝트의
    Settings → Domains에 `ms.hs.kr`을 연결하고 가비아 DNS를 Vercel이 알려주는 값으로
    바꾼다. **이 문서에 박힌 값을 쓰지 말고 그때그때 Vercel 대시보드가 보여주는 실제

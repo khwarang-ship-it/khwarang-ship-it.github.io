@@ -16,7 +16,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/currifair", "destination": "https://mshs-curriculm.vercel.app/currifair" },
-    { "source": "/currifair/:path*", "destination": "https://mshs-curriculm.vercel.app/currifair/:path*" }
+    { "source": "/currifair", "destination": "https://mshs-currifair.vercel.app/currifair" },
+    { "source": "/currifair/:path*", "destination": "https://mshs-currifair.vercel.app/currifair/:path*" }
   ]
 }

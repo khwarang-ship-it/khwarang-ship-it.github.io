@@ -36,15 +36,15 @@ curl -sI https://ms.hs.kr/ | head -5
 
 ## 호스팅: GitHub Pages → Vercel 이전 완료 (2026-08-10)
 
-`mshs-curriculm`(선택과목 박람회, "currifair")을 `ms.hs.kr/currifair/`에 붙이기 위해
-호스팅 주체를 GitHub Pages에서 Vercel로 옮겼다. `mshs-curriculm`은 로그인 게이트·AI
+`mshs-currifair`(선택과목 박람회, "currifair")을 `ms.hs.kr/currifair/`에 붙이기 위해
+호스팅 주체를 GitHub Pages에서 Vercel로 옮겼다. `mshs-currifair`은 로그인 게이트·AI
 상담·실시간 데이터 갱신이 있는 Next.js **서버** 앱이라 정적 파일만 서빙하는 GitHub
 Pages로는 애초에 붙일 수 없었다(경로 기반 프록시 기능이 없음).
 
-**구조**: 이 레포(루트 포털, 정적)와 `mshs-curriculm`(currifair, Next.js)이 각각 별도
+**구조**: 이 레포(루트 포털, 정적)와 `mshs-currifair`(currifair, Next.js)이 각각 별도
 Vercel 프로젝트(둘 다 GitHub 연동, `main` push 시 자동 배포)로 떠 있고, 이 레포의
 `vercel.json`이 `/currifair`, `/currifair/:path*` 요청만 currifair의 Vercel 배포
-주소(`https://mshs-curriculm.vercel.app`)로 rewrite한다. 그 외 경로는 전부 이 레포가
+주소(`https://mshs-currifair.vercel.app`)로 rewrite한다. 그 외 경로는 전부 이 레포가
 정적으로 직접 서빙. `ms.hs.kr`/`www.ms.hs.kr`은 가비아 DNS가 GitHub Pages A레코드에서
 Vercel 값으로 바뀌어 있고(apex는 www로 308 canonical redirect, Vercel 기본 동작), 루트
 포털 Vercel 프로젝트의 Domains에 연결돼 있다.
@@ -56,19 +56,19 @@ Vercel 값으로 바뀌어 있고(apex는 www로 308 canonical redirect, Vercel 
    튕겼다. 이 레포의 `vercel.json`에 `"trailingSlash": false`를 추가해 Vercel 엣지
    단계에서 슬래시를 먼저 정리하도록 해서 해결(이 레포 쪽만 수정, currifair 코드는
    안 건드림).
-2. **게이트 PIN 입력 → 학년 선택을 마치면 404.** `mshs-curriculm`의 `proxy.ts`가
+2. **게이트 PIN 입력 → 학년 선택을 마치면 404.** `mshs-currifair`의 `proxy.ts`가
    `next=` 리다이렉트 대상 쿼리 파라미터에 `basePath`(`/currifair`)를 직접 붙였는데,
    그 값이 나중에 `redirect()`/`router.push()`(`next/navigation`, `next/link`처럼
    `basePath`를 스스로 붙임)로 들어가면서 게이트→기수선택 단계마다 겹쳐 붙어
    (`/currifair/currifair/currifair/...`) 존재하지 않는 경로에 도달했다.
-   `mshs-curriculm` 레포의 `proxy.ts`에서 `next=` 값의 수동 접두를 제거해 해결.
+   `mshs-currifair` 레포의 `proxy.ts`에서 `next=` 값의 수동 접두를 제거해 해결.
 3. **`ms.hs.kr/currifair/` 홈 화면이 게이트 없이 그냥 열림** (세부 메뉴로 들어가야만
    PIN이 뜸). `proxy.ts`의 negative-lookahead 정규식 matcher가 `basePath` 루트
    경로에서 안 걸리는 버그 — Next.js/Vercel 쪽 알려진 이슈군(vercel/next.js#86701,
    #86269)과 일치. matcher를 `/:path*`(전체 매칭)로 단순화하고 제외 로직을 함수
    본문으로 옮겨서 해결.
 
-   위 3건 자세한 내용은 `mshs-curriculm`의 `docs/DECISIONS.md` #30 참고.
+   위 3건 자세한 내용은 `mshs-currifair`의 `docs/DECISIONS.md` #30 참고.
 
 새로 서브패스를 붙이고 싶으면 `SUBPATH_GUIDE.md`의 방법 A(이 레포 안 폴더, 정적) 또는
 방법 C(Vercel rewrite, 서버 앱)를 쓴다. **방법 B(형제 GitHub Pages 레포 자동 전파)는
